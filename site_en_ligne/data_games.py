@@ -57,6 +57,28 @@ SONGS = {
     "2027-01-03": ("Beanie", "Chezile"),
 }
 
+# identifiant Apple Musique de chaque chanson (lien direct https://music.apple.com/fr/song/ID) : le lien « recherche » d'Apple Musique n'est pas repris par l'appli sur iPhone (elle s'ouvre sans la recherche).
+# Chaque identifiant ci-dessous a été vérifié (titre, artiste, album) sur la page Apple Musique correspondante. Pour « Bicycle Race » (27/12) et « What a View » (01/01), l'identifiant n'a pas pu être vérifié : ces deux jours gardent la recherche en repli.
+SONG_AM = {
+    "2026-12-18": "80812034",      # Holiday · Madonna (The Immaculate Collection)
+    "2026-12-19": "1443815716",    # Be Young, Be Foolish, Be Happy (Single Version) · The Tams
+    "2026-12-20": "6779800808",    # Someday We Will Dream About Today · The Sways
+    "2026-12-21": "1445227563",    # Jungle Boogie · Kool & The Gang (Gold)
+    "2026-12-22": "254685026",     # Eye of the Tiger · Survivor
+    "2026-12-23": "1469577917",    # Born To Be Wild · Steppenwolf (Easy Rider)
+    "2026-12-24": "282658482",     # Last Christmas · Wham! (Twenty Five)
+    "2026-12-25": "766595519",     # Underneath the Tree · Kelly Clarkson
+    "2026-12-26": "1442910358",    # Come Fly With Me · Frank Sinatra
+    # 27/12 « Bicycle Race » · Queen : identifiant non vérifié, laissé de côté (le bouton retombe sur la recherche)
+    "2026-12-28": "255993112",     # Baby Elephant Walk · Henry Mancini (Hatari!)
+    "2026-12-29": "158498945",     # On the Road Again · Willie Nelson
+    "2026-12-30": "728255310",     # Kokomo · The Beach Boys
+    "2026-12-31": "1444855071",    # Celebration (Single Version) · Kool & The Gang
+    # 01/01 « What a View » · DeWolff & Dawn Brothers : identifiant non vérifié, laissé de côté (le bouton retombe sur la recherche)
+    "2027-01-02": "1137185775",    # One Night in Bangkok · Murray Head
+    "2027-01-03": "1739267347",    # Beanie · Chezile
+}
+
 # un doudou « guide » par jour (jamais un indice du quiz du 26 décembre)
 DAY_QUIPS = {
     "2026-12-18": ("moomoo", "Un siège, un plaid, un plateau-repas : le voyage commence très bien."),

@@ -222,9 +222,9 @@ ENVS.forEach(function (E) {
 });
 if ($("#xmas")) setInterval(function () { xmasPaint(); postcard(); }, 60000);
 
-/* la pochette de la BO du jour : choisir où l'écouter (Spotify, Apple Musique, YouTube), la chanson est cherchée dans l'appli */
+/* la pochette de la BO du jour : choisir où l'écouter (Spotify, Apple Musique, YouTube) ; Spotify et YouTube cherchent la chanson, Apple Musique l'ouvre directement (son lien de recherche n'est pas repris par l'appli sur iPhone) */
 var musBox = null;
-function musOpen(q) {
+function musOpen(q, am) {
   if (!musBox) {
     musBox = document.createElement("div"); musBox.className = "mus"; musBox.hidden = true;
     musBox.innerHTML = '<div class="mus-box" role="dialog" aria-modal="true" aria-labelledby="mus-h"><h2 id="mus-h">Écouter la BO du jour</h2><p id="mus-q"></p>' +
@@ -237,14 +237,14 @@ function musOpen(q) {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && musBox && !musBox.hidden) musBox.hidden = true; });
   }
   var u = encodeURIComponent(q);
-  $("#mus-q", musBox).textContent = q + " : la chanson est cherchée dans ton appli (il faut du réseau).";
+  $("#mus-q", musBox).textContent = q + (am ? " : Apple Musique ouvre la chanson, Spotify et YouTube la cherchent (il faut du réseau)." : " : la chanson est cherchée dans ton appli (il faut du réseau).");
   $("#mus-sp", musBox).href = "https://open.spotify.com/search/" + u;
-  $("#mus-am", musBox).href = "https://music.apple.com/fr/search?term=" + u;
+  $("#mus-am", musBox).href = am && /^\d+$/.test(am) ? "https://music.apple.com/fr/song/" + am : "https://music.apple.com/fr/search?term=" + u;
   $("#mus-yt", musBox).href = "https://www.youtube.com/results?search_query=" + u;
   musBox.hidden = false;
 }
 document.addEventListener("click", function (e) {
-  var b = e.target.closest && e.target.closest(".song-cv"); if (b) musOpen(b.getAttribute("data-song"));
+  var b = e.target.closest && e.target.closest(".song-cv"); if (b) musOpen(b.getAttribute("data-song"), b.getAttribute("data-am"));
 });
 
 /* une fois le prénom choisi, le bloc se replie (la ligne « Bonjour … Changer » le rouvre) */

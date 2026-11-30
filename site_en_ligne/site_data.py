@@ -86,7 +86,7 @@ DAYS = [
         S("Aller prendre les chambres à C’HOUSE", p=[CHOUSE]),
         S("Balade et déjeuner à Talat Noi", p=[P("Talat Noi", "Talat Noi Bangkok")]),
         S("Aller chercher les Daflo à l’aéroport", p=[BKK_AIR]),
-        S("Briefing de la cheffe du tour et dîner"),
+        S("Première soirée et présentation des activités"),
     ]),
     dict(id="2026-12-20", stage="s1", city="Bangkok", night="h1", page=7, steps=[
         S("Tour bateau longtail", t="9h", sub=[

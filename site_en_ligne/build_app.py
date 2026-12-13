@@ -669,10 +669,10 @@ def render(version, head_meta):
     js = js.replace("/*@GAMES@*/", games)
     assert "</script" not in js
     # prénom déjà choisi : on masque « Qui es-tu ? » dès le premier affichage (pas de clignotement avant que le script du bas ne s'exécute)
-    # Remise à zéro UNIQUE : un téléphone qui n'a pas encore cette « époque » efface tout ce qu'il avait (prénom, tampons, jeux, plats, photos).
-    # Un nouvel arrivant n'a rien à effacer. NE JAMAIS changer EPOCH après le partage du lien : tout le monde perdrait sa progression.
+    # Remise à zéro : un téléphone qui n'a pas encore cette « époque » efface tout ce qu'il avait (prénom, tampons, jeux, plats, photos).
+    # Un nouvel arrivant n'a rien à effacer. Époque changée le 13 décembre 2026 : remise à zéro demandée par Anne. NE PAS la changer sans son accord : tout le monde perdrait sa progression.
     # CARNET_NO_RESET=1 (tests uniquement) supprime ce script : les tests posent leurs propres données avant le chargement.
-    EPOCH = "2026-11-22-remise-a-zero"
+    EPOCH = "2026-12-13-reboot"
     reset = "" if os.environ.get("CARNET_NO_RESET") else (
         '<script>try{var E="%s";if(localStorage.getItem("carnet.epoch")!==E){var k=[],i,n;for(i=0;i<localStorage.length;i++){n=localStorage.key(i);if(n&&n.indexOf("carnet.")===0)k.push(n)}'
         'k.forEach(function(n){localStorage.removeItem(n)});localStorage.setItem("carnet.epoch",E);try{indexedDB.deleteDatabase("carnet-thailande")}catch(e){}}}catch(e){}</script>' % EPOCH)

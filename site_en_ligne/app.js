@@ -181,7 +181,7 @@ function postcard() {
   var first = ids[0], last = ids[ids.length - 1], cur = "";
   if (guest && ids.length) {
     var now = new Date(), bk = "";
-    try { var o = {}; new Intl.DateTimeFormat("fr-FR", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now).forEach(function (p) { o[p.type] = p.value; }); bk = o.year + "-" + o.month + "-" + o.day; } catch (e) { bk = ""; }
+    try { var o = {}; new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now).forEach(function (p) { o[p.type] = p.value; }); bk = o.year + "-" + o.month + "-" + o.day; } catch (e) { bk = ""; }
     if (bk && now.getTime() >= Date.parse(first + "T07:00:00+01:00")) cur = bk < first ? first : bk > last ? last : bk;
   }
   sec.hidden = !cur;

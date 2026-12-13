@@ -635,6 +635,7 @@ window.CarnetGames = (function () {
 /*@TRANS@*/
 /*@ENV@*/
 /*@PHOTO@*/
+/*@MINI@*/
 
   /* tout repeindre (mot secret saisi, retour dans l'appli un autre jour, cadenas remis) */
   function refreshAll() {
@@ -649,11 +650,13 @@ window.CarnetGames = (function () {
       var open = Gates.paintView(name);
       HomeHoro.paint();
       Env.enter(name);
+      if (name !== "mini") Mini.leave();            /* quitter les mini-jeux arrête la partie en cours */
       if (name === "jeux") Test.reset();            /* met à jour la tuile du test (cadenas, ou « Ta mascotte : … ») */
       if (name === "quiz") Quiz.reset();
       else if (name === "test") Test.reset();
       else if (name === "blind") Blind.paint();
       else if (name === "mots") { if (open) Mots.enter(); }
+      else if (name === "mini") { if (open) Mini.enter(); else Mini.leave(); }
       else if (name === "pass") Stamps.paint();
       else if (name === "defi") Defi.enter();
       else if (name === "gratter") Gratter.enter();

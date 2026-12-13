@@ -1,0 +1,133 @@
+/* ───── Mini-jeux (#/mini-jeux) : onze petits jeux repris du compte à rebours d'Anne ───── */
+#v-mini{--m-surface:#fff;--m-surface2:#F4ECDD;--m-line:#E3D8C5;--m-line2:#C9BCA5;--m-gold:var(--mustard);--m-good:var(--ok)}
+
+/* liste des jeux */
+#v-mini .mn-count{margin-top:.5rem;font:600 .9rem/1.3 var(--font-body);color:var(--muted)}
+#v-mini .mn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:1rem}
+#v-mini .mn-tile{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;min-height:112px;padding:12px;border-radius:18px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#v-mini .mn-tile.c0{background:var(--sand)}
+#v-mini .mn-tile.c1{background:var(--blue)}
+#v-mini .mn-tile.c2{background:var(--rose-d)}
+#v-mini .mn-tile.c3{background:var(--mustard)}
+#v-mini .mn-tile .n{display:grid;place-items:center;width:30px;height:30px;margin-bottom:4px;border-radius:50%;background:rgba(255,255,255,.75);font:800 1rem/1 var(--font-display);color:var(--bordeaux)}
+#v-mini .mn-tile b{display:block;font:700 1.12rem/1.05 var(--font-display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+#v-mini .mn-tile small{display:block;font-size:.8rem;line-height:1.25;opacity:.85;overflow-wrap:anywhere}
+#v-mini .mn-tile .ck{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff}
+#v-mini .mn-tile .ck svg{width:18px;height:18px;stroke-width:2.6}
+#v-mini .mn-tile:active{transform:scale(.98)}
+
+/* le jeu choisi */
+#v-mini .mn-back{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;min-height:44px;color:var(--navy);font-weight:600;text-decoration:none}
+#v-mini .mn-card{margin-top:.3rem;padding:16px;border-radius:18px;background:var(--white);border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,37,72,.05),0 8px 20px rgba(31,37,72,.06);min-width:0}
+#mn-game{display:grid;gap:12px;min-width:0}
+#mn-game .qq{margin:0;font:700 24px/1.15 var(--font-display);text-wrap:balance;color:var(--navy)}
+#mn-game .soft{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+#mn-game .gstat{margin:0;font-weight:600;color:var(--muted);font-size:15px}
+#mn-game .gstat b{color:var(--ink)}
+#mn-game .gmsg{margin:0;min-height:1.4em;font-weight:600;color:var(--ink)}
+#mn-game .gmsg:empty{display:none}
+#mn-game .stmt{margin:6px 0 10px;font-size:20px;line-height:1.3;font-weight:600}
+#mn-game .opt{display:block;width:100%;min-height:48px;margin-top:0;padding:8px 14px;text-align:left;border-radius:12px;border:1.5px solid var(--m-line2);background:transparent;font-size:16px}
+#mn-game .opt.good{border-color:var(--m-good);box-shadow:0 0 0 1.5px var(--m-good) inset}
+#mn-game .opt.bad{border-color:var(--bordeaux);text-decoration:line-through;color:var(--muted)}
+#mn-game .opts3{display:grid;gap:8px}
+#mn-game .tfbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mn-game .fb{min-height:1px}
+#mn-game .fb .btn{margin-top:10px}
+#mn-game .why{margin:12px 0 0}
+#mn-game .gend{margin-top:2px}
+#mn-game .gend .acts{margin-top:.6rem}
+#mn-game .gend .btn.alt{text-decoration:none}
+#mn-game .gstart{display:flex;justify-content:center;margin-top:4px}
+#mn-game .shake{animation:mjshk .3s}
+@keyframes mjshk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* mémo */
+#mn-game .mgrid2{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:8px}
+#mn-game .mc{position:relative;aspect-ratio:1;border-radius:12px;border:1.5px solid var(--m-line2);background:var(--m-surface2);padding:0;overflow:hidden;min-height:56px}
+#mn-game .mc .mb{position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--bordeaux) 0 8px,#fff 8px 16px,var(--navy) 16px 24px,#fff 24px 32px)}
+#mn-game .mc .mf{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .15s;background:#FFF8EA}
+#mn-game .mc .mf img{width:84%;height:84%;object-fit:contain}
+#mn-game .mc.up .mf,#mn-game .mc.ok .mf{opacity:1}
+#mn-game .mc.up .mb,#mn-game .mc.ok .mb{opacity:0}
+#mn-game .mc.ok{border-color:var(--m-good);box-shadow:0 0 0 1.5px var(--m-good) inset}
+
+/* taquin */
+#mn-game .sl{position:relative;width:min(100%,300px);margin-inline:auto;aspect-ratio:304/332;border-radius:12px;overflow:hidden;background:var(--m-surface2);border:1.5px solid var(--m-line2)}
+#mn-game .sl button{position:absolute;width:33.3333%;height:33.3333%;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:0;background-color:transparent;background-repeat:no-repeat;background-size:300% 300%;transition:left .12s ease,top .12s ease}
+#mn-game .sl button small{position:absolute;left:4px;top:2px;padding:2px 5px;border-radius:6px;background:var(--navy);color:#fff;font:700 13px/1 var(--font-display)}
+#mn-game .sl.win button{border-color:transparent}
+#mn-game .sl.win button small{display:none}
+#mn-game .sl button.gap{opacity:0;pointer-events:none}
+#mn-game .sl.win button.gap{opacity:1;transition:opacity .4s}
+
+/* mots mêlés express */
+#mn-game .wg{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:3px;max-width:360px;margin-inline:auto;width:100%}
+#mn-game .wc{aspect-ratio:1;min-height:36px;padding:0;border-radius:8px;border:1px solid var(--m-line);background:var(--m-surface2);font:700 20px/1 var(--font-display);color:var(--ink)}
+#mn-game .wc.s{background:var(--m-gold);color:#3A2600;border-color:var(--m-gold)}
+#mn-game .wc.f{background:var(--navy);color:#fff;border-color:var(--navy)}
+#mn-game .wl{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+#mn-game .wl span{font:600 16px/1 var(--font-display);letter-spacing:.06em}
+#mn-game .wl span.f{text-decoration:line-through;color:var(--muted)}
+
+/* mots thaïs et chiffres */
+#mn-game .mjmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#mn-game .mjmt div{display:grid;gap:8px;align-content:start}
+#mn-game .mjmt button{min-height:48px;padding:6px 8px;line-height:1.1;border-radius:12px;border:1.5px solid var(--m-line2);background:transparent;font-size:18px;font-weight:600}
+#mn-game .mjmt button small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+#mn-game .mjmt button.sel{border-color:var(--m-gold);box-shadow:0 0 0 2px var(--m-gold) inset}
+#mn-game .mjmt button.ok{border-color:var(--m-good);background:var(--m-surface2);color:var(--muted)}
+#mn-game .mjmt button.bad{border-color:var(--bordeaux)}
+#mn-game .mjmt .th{font-family:var(--font-thai);font-size:22px;line-height:1.2}
+
+/* regarde, puis répète */
+#mn-game .spads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:300px;margin-inline:auto;width:100%}
+#mn-game .sp2{min-width:0;overflow:hidden;aspect-ratio:1;border-radius:16px;border:3px solid var(--m-line2);padding:6px;display:grid;place-items:center;transition:transform .1s,box-shadow .1s,border-color .1s}
+#mn-game .sp2 img{width:84%;height:84%;object-fit:contain}
+#mn-game .sp2.lit{transform:scale(1.06);border-color:var(--m-gold);box-shadow:0 0 0 5px var(--m-gold)}
+
+/* relie les points */
+#mn-game .mjdots{max-width:340px;margin-inline:auto;width:100%;border-radius:14px;background:var(--m-surface2);touch-action:manipulation}
+#mn-game .mjdots svg{display:block;width:100%;height:auto}
+#mn-game .mjdots text{font:600 4.4px var(--font-display);fill:var(--ink)}
+#mn-game .mjdots .dt{fill:var(--navy)}
+#mn-game .mjdots .dt.on{fill:var(--bordeaux)}
+#mn-game .mjdots .ln line{stroke:var(--bordeaux);stroke-width:1.1;stroke-linecap:round}
+#mn-game .mjdots .fp.on{fill:var(--navy);fill-opacity:.88;stroke:var(--navy);stroke-width:1;stroke-linejoin:round}
+#mn-game .mjdots .nx{animation:mjgp 1.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes mjgp{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* devine le mot et le pendu : le clavier */
+#mn-game .wd{display:grid;gap:5px;max-width:300px;margin-inline:auto;width:100%}
+#mn-game .wr{display:grid;grid-template-columns:repeat(var(--l,5),1fr);gap:5px}
+#mn-game .wt{aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--m-line2);border-radius:8px;font:700 26px/1 var(--font-display);text-transform:uppercase}
+#mn-game .wt.g{background:var(--m-good);border-color:var(--m-good);color:#fff}
+#mn-game .wt.y{background:var(--m-gold);border-color:var(--m-gold);color:#3A2600}
+#mn-game .wt.n{background:var(--m-line2);border-color:var(--m-line2);color:var(--ink)}
+#mn-game .kb{display:grid;gap:6px;margin-top:4px}
+#mn-game .kr{display:flex;gap:4px;justify-content:center}
+#mn-game .kb button{flex:1;min-width:0;min-height:46px;max-width:42px;padding:0;border-radius:8px;border:0;background:var(--m-surface2);font-weight:600;font-size:16px}
+#mn-game .kb button.w{max-width:64px;font-size:18px}
+#mn-game .kb button.g{background:var(--m-good);color:#fff}
+#mn-game .kb button.y{background:var(--m-gold);color:#3A2600}
+#mn-game .kb button.n{background:var(--m-line2);opacity:.6}
+#mn-game .lives{display:flex;gap:6px;justify-content:center}
+#mn-game .lives i{display:block;width:14px;height:14px;border-radius:50%;background:var(--bordeaux)}
+#mn-game .lives i.off{background:var(--m-line2)}
+#mn-game .hw{display:flex;gap:4px;justify-content:center;margin:0}
+#mn-game .hw i{flex:1 1 0;min-width:0;max-width:32px;height:42px;border-bottom:3px solid var(--ink);text-align:center;font:700 30px/42px var(--font-display);font-style:normal}
+
+/* mangues */
+#mn-game .holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:300px;margin-inline:auto;width:100%}
+#mn-game .hole{aspect-ratio:1;border-radius:50%;border:0;background:#6E4A3A;box-shadow:inset 0 6px 0 rgba(0,0,0,.25);padding:0;display:grid;place-items:center;touch-action:manipulation}
+#mn-game .hole svg{width:70%;height:70%}
+
+/* pad thaï */
+#mn-game .steps2{display:grid;gap:8px}
+#mn-game .steps2 button{min-height:48px;text-align:left;padding:8px 14px;border-radius:12px;border:1.5px solid var(--m-line2);background:transparent;font-size:16px}
+#mn-game .steps2 button:disabled{opacity:.4}
+#mn-game .done2{margin:0;padding-left:22px;display:grid;gap:6px}
+#mn-game .done2:empty{display:none}
+
+@media (max-width:359px){#v-mini .mn-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){#mn-game *,#v-mini .mn-tile{animation:none!important;transition:none!important}}

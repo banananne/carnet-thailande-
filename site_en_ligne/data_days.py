@@ -16,6 +16,7 @@ D18 = "18" + NB + "décembre"
 GATES = {
     "blind":    (DAY1, D18, "Le blind test s’ouvre le {d}, le jour du départ."),
     "mots":     (DAY1, D18, "Les mots mêlés s’ouvrent le {d}, le jour du départ."),
+    "mini":     (DAY1, D18, "Les mini-jeux s’ouvrent le {d}, le jour du départ."),
     "horo":     (DAY1, D18, "L’horoscope s’ouvre le {d}, le jour du départ."),
     "pass":     (DAY1, D18, "Le passeport s’ouvre le {d}, le jour du départ."),
     "doudous":  (DAY1, D18, "Les mascottes s’ouvrent le {d}, le jour du départ."),

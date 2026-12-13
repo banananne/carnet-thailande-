@@ -99,6 +99,9 @@ HUB_DAILY = [   # « Au fil des jours »
     ("rose", "#/mascottes", "paw", "Les mascottes", "Aftonsparv, Boop Boops, Minou, Moomoo", "doudous", "doudous"),
     ("blue", "#/prix", "award", "Prix du voyage", "Le palmarès du 3 janvier", "prix", "prix"),
 ]
+HUB_MINI = [    # « Pour patienter » : les onze mini-jeux repris du compte à rebours d'Anne
+    ("rose", "#/mini-jeux", "dice", "Mini-jeux", "11 petits jeux pour l’avion et les files d’attente", "mini", "mini"),
+]
 HUB_BOOK = [    # « Les jeux du carnet » : 18 décembre, puis le quiz (26) et le test (29)
     ("blue", "#/blind-test", "music", "Blind test", "Le tableau des scores", "blind", "blind"),
     ("mustard", "#/mots-meles", "grid", "Mots mêlés", "40 mots à trouver", "mots", "mots"),
@@ -132,6 +135,8 @@ def view_jeux():
     out += "".join(hub_tile(*row) for row in HUB_EVERYDAY)
     out += '</div><h2 class="sech navy">Au fil des jours</h2><div class="list">'
     out += "".join(hub_tile(*row) for row in HUB_DAILY)
+    out += '</div><h2 class="sech navy">Pour patienter</h2><div class="list">'
+    out += "".join(hub_tile(*row) for row in HUB_MINI)
     out += '</div><h2 class="sech navy">Les jeux du carnet</h2><div class="list">'
     out += "".join(hub_tile(*row) for row in HUB_BOOK)
     out += ('</div><p class="hub-try" id="hub-try" hidden><span>Mode essai : tout est ouvert sur ce téléphone.</span> '
@@ -420,8 +425,45 @@ def home_quip_html():
             % (data, esc(json.dumps(imgs)), dd_img(key, "hq-img", lazy=False).replace("<img ", '<img id="hq-img" ', 1), txt(d["short"]), txt("« %s »" % text)))
 
 
+# ───────────────────────── mini-jeux (repris du compte à rebours d'Anne) ─────────────────────────
+# (identifiant, titre, sous-titre) : les mêmes que dans mini.js (gdef) ; le build vérifie l'accord
+MINI = [
+    ("paires", "Retrouve les paires", "Un memory avec les mascottes"),
+    ("vrai-faux", "Vrai ou faux ?", "Cinq affirmations sur la Thaïlande"),
+    ("taquin", "Remets l’image en place", "Un taquin avec Boop"),
+    ("mots", "Mots mêlés express", "Cinq mots cachés"),
+    ("chiffres", "Mots thaïs et chiffres", "Relie chaque mot à son chiffre"),
+    ("simon", "Regarde, puis répète", "Une suite de mascottes à retenir"),
+    ("points", "Relie les points", "Dix-huit points à relier dans l’ordre"),
+    ("devine", "Devine le mot", "Cinq lettres, six essais"),
+    ("mangues", "Attrape les mangues", "Vingt secondes, attention aux piments"),
+    ("pendu", "Le pendu", "Un lieu du voyage, sept erreurs permises"),
+    ("pad-thai", "Le pad thaï dans l’ordre", "Remets les étapes de la recette"),
+]
+
+
+def check_mini_js():
+    js = open(os.path.join(ROOT, "mini.js"), encoding="utf-8").read()
+    found = re.findall(r'gdef\("([^"]+)", "([^"]+)", "([^"]+)"', js)
+    assert found == [tuple(m) for m in MINI], "mini.js et build_games.MINI ne disent pas la même chose"
+
+
+def view_mini():
+    check_mini_js()
+    tiles = ""
+    for i, (gid, t, sub) in enumerate(MINI):
+        tiles += ('<a class="mn-tile c%d" href="#/mini-jeux/%s" data-id="%s"><span class="n">%d</span><b>%s</b><small>%s</small>'
+                  '<span class="ck" hidden aria-hidden="true">%s</span></a>' % (i % 4, gid, gid, i + 1, txt(t), txt(sub), icon("check")))
+    return ('<main class="view" id="v-mini" hidden>' + back_head("Mini-jeux", "Pour l’avion et les files d’attente", "#/jeux")
+            + '<div class="wrap"><div id="mn-list"><p class="how">Touche un jeu pour jouer, autant de fois que tu veux. Pas de score à battre : '
+            'seul le « terminé » est gardé, sur ton téléphone.</p><p class="mn-count" id="mn-count" role="status"></p>'
+            '<div class="mn-grid" id="mn-grid">' + tiles + '</div></div>'
+            '<section id="mn-stage" hidden><a class="mn-back" href="#/mini-jeux">%s <span>Tous les mini-jeux</span></a>'
+            '<div class="mn-card"><div class="mj" id="mn-game"></div></div></section></div></main>' % icon("chevl"))
+
+
 def all_views():
     import build_days as BD
     g = BD.gate
     return (view_jeux() + g("quiz", view_quiz()) + view_test() + g("doudous", view_doudous()) + g("blind", view_blind()) + g("mots", view_mots())
-            + g("horo", view_horo()) + g("pass", view_pass()) + BD.all_views() + INK_FILTER)
+            + g("mini", view_mini()) + g("horo", view_horo()) + g("pass", view_pass()) + BD.all_views() + INK_FILTER)

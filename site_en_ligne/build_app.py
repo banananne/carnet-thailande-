@@ -635,7 +635,7 @@ def nav_html():
 
 
 def css_text():
-    s = "\n".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in ("app.css", "games.css", "days.css", "trad.css", "env.css", "photo.css"))
+    s = "\n".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in ("app.css", "games.css", "days.css", "trad.css", "env.css", "photo.css", "mini.css"))
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
     return "\n".join(ln.strip() for ln in s.splitlines() if ln.strip())
 
@@ -658,6 +658,8 @@ def render(version, head_meta):
     games = games.replace("/*@TRANS@*/", open(os.path.join(ROOT, "trans.js"), encoding="utf-8").read())
     assert "/*@ENV@*/" in games
     games = games.replace("/*@ENV@*/", open(os.path.join(ROOT, "env.js"), encoding="utf-8").read())
+    assert "/*@MINI@*/" in games
+    games = games.replace("/*@MINI@*/", open(os.path.join(ROOT, "mini.js"), encoding="utf-8").read())
     assert "/*@PHOTO@*/" in games
     games = games.replace("/*@PHOTO@*/", open(os.path.join(ROOT, "photo.js"), encoding="utf-8").read())
     # les trois derniers secrets (éléphant, appui long sur un tampon, remerciements du 3 janvier) : publiés le 26 novembre ; CARNET_NEW3=0 les retire

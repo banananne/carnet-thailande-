@@ -1444,6 +1444,12 @@ who.addEventListener("click", function (e) {
 paintWho();
 if ($('button[aria-pressed="true"]', who)) { whoBar.hidden = false; whoOpen(false); } else whoOpen(true);
 document.documentElement.classList.remove("has-who");
+/* la boîte « Qui es-tu ? » se referme seule 30 s après l’arrivée, si elle est encore ouverte ; sans prénom, la barre reste là pour la rouvrir */
+var whoAuto = setTimeout(function () {
+  if (whoBox.hidden) return;
+  whoOpen(false);
+  if (!$('button[aria-pressed="true"]', who)) { whoHi.textContent = "Qui es-tu ?"; whoBar.hidden = false; }
+}, 30000);
 
 /* ───────────── navigation ───────────── */
 var NAMES = { "": "home", jours: "days", hotels: "hotels", utile: "utile", metro: "metro", lexique: "lexique", taxi: "taxi", convertisseur: "convert", "good-to-know": "gtk",
